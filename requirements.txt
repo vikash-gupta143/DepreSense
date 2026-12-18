@@ -37,3 +37,5 @@ reportlab==4.0.8
 
 # Testing
 pytest==8.0.0
+
+gunicorn
