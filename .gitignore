@@ -1,0 +1,47 @@
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+
+# Environment variables (SECRET_KEY, MONGO_URI)
+.env
+
+# Datasets (bade files)
+ml_training/datasets/
+
+# Trained models (bade files - .pth, .safetensors, .bin)
+ml_training/saved_models/*.pth
+ml_training/saved_models/*.safetensors
+ml_training/saved_models/*.bin
+ml_training/saved_models/*.h5
+ml_training/saved_models/*.pkl
+app/static/models/*.pth
+app/static/models/*.safetensors
+app/static/models/*.h5
+app/static/models/*.pkl
+
+# Uploaded files (user audio/images)
+app/static/uploads/*
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+*.log
+# Ignore training checkpoints
+ml_training/saved_models/text_model/checkpoint-1/
+ml_training/saved_models/text_model/checkpoint-3/
+
+# Ignore training state files
+**/optimizer.pt
+**/scheduler.pt
+**/rng_state.pth

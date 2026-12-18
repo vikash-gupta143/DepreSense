@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-6xl mx-auto">
+
+    <!-- ============ 2-COLUMN LAYOUT ============ -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center min-h-[70vh]">
+
+        <!-- ============ LEFT SIDE — BRANDING / INFO ============ -->
+        <div class="hidden lg:block fade-in-up">
+            <div class="bg-gradient-to-br from-green-500 via-teal-600 to-blue-600 text-white p-10 rounded-2xl shadow-2xl relative overflow-hidden">
+                <!-- Floating background icons -->
+                <div class="absolute top-6 right-6 text-7xl opacity-10 float-anim">🚀</div>
+                <div class="absolute bottom-8 left-6 text-6xl opacity-10 float-anim-delay">💚</div>
+
+                <div class="relative z-10">
+                    <h2 class="text-4xl font-bold mb-4">Get Started! 🚀</h2>
+                    <p class="text-lg opacity-90 mb-8">
+                        Create your account and begin your mental health screening journey.
+                    </p>
+
+                    <div class="space-y-5">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center flex-shrink-0 text-xl">📝</div>
+                            <div>
+                                <p class="font-semibold">Quick Assessment</p>
+                                <p class="text-sm opacity-80">Text + Voice + Selfie in one flow</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center flex-shrink-0 text-xl">🤖</div>
+                            <div>
+                                <p class="font-semibold">AI-Powered</p>
+                                <p class="text-sm opacity-80">DistilBERT + LSTM + MediaPipe models</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center flex-shrink-0 text-xl">🛡️</div>
+                            <div>
+                                <p class="font-semibold">Secure & Private</p>
+                                <p class="text-sm opacity-80">Passwords hashed, data encrypted</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-10 pt-6 border-t border-white/20">
+                        <p class="text-sm opacity-80">
+                            Already have an account?
+                            <a href="/login" class="font-bold underline hover:opacity-100">Login →</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ RIGHT SIDE — SIGNUP FORM ============ -->
+        <div class="fade-in-up fade-in-up-delay-2">
+            <div class="bg-white p-8 rounded-2xl shadow-xl">
+                <div class="text-center mb-8">
+                    <div class="text-5xl mb-3">✨</div>
+                    <h2 class="text-3xl font-bold text-gray-800">Sign Up</h2>
+                    <p class="text-gray-500 mt-2">Create your free account</p>
+                </div>
+
+                <form id="signupForm" class="space-y-5">
+                    <!-- Name -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">👤</span>
+                            <input type="text" id="name" placeholder="Your name" required
+                                   class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all">
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">📧</span>
+                            <input type="email" id="email" placeholder="you@example.com" required
+                                   class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all">
+                        </div>
+                    </div>
+
+                    <!-- Password -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">🔑</span>
+                            <input type="password" id="password" placeholder="Min 6 characters" required minlength="6"
+                                   class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all">
+                        </div>
+                    </div>
+
+                    <!-- Submit -->
+                    <button type="submit" id="signupBtn"
+                            class="w-full bg-indigo-600 text-white py-3 rounded-lg font-semibold hover:bg-indigo-700 btn-hover flex items-center justify-center gap-2">
+                        <span>Create Account</span>
+                        <span>→</span>
+                    </button>
+                </form>
+
+                <!-- Error message -->
+                <p id="msg" class="text-red-600 mt-4 text-center text-sm"></p>
+
+                <!-- Divider -->
+                <div class="flex items-center gap-4 my-6">
+                    <div class="flex-1 h-px bg-gray-200"></div>
+                    <span class="text-xs text-gray-400">OR</span>
+                    <div class="flex-1 h-px bg-gray-200"></div>
+                </div>
+
+                <!-- Login link -->
+                <p class="text-center text-gray-600">
+                    Already have an account?
+                    <a href="/login" class="text-indigo-600 font-semibold hover:text-indigo-700">Login</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ BOTTOM DISCLAIMER ============ -->
+    <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded-lg mt-8 fade-in-up fade-in-up-delay-3">
+        <p class="text-sm text-yellow-800">
+            ⚠️ <strong>Disclaimer:</strong> This is a screening tool, not a clinical diagnosis.
+            Consult a mental health professional for medical advice.
+        </p>
+    </div>
+</div>
+
+<script>
+document.getElementById('signupForm').onsubmit = async (e) => {
+    e.preventDefault();
+
+    const btn = document.getElementById('signupBtn');
+    const originalHTML = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner inline-block mr-2"></span> Creating account...';
+    btn.classList.add('opacity-75');
+
+    try {
+        const res = await fetch('/signup', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                password: document.getElementById('password').value
+            })
+        });
+        const data = await res.json();
+        if (res.ok) {
+            window.location.href = '/login';
+        } else {
+            document.getElementById('msg').innerText = data.error;
+            btn.disabled = false;
+            btn.innerHTML = originalHTML;
+            btn.classList.remove('opacity-75');
+        }
+    } catch (err) {
+        document.getElementById('msg').innerText = 'Network error: ' + err.message;
+        btn.disabled = false;
+        btn.innerHTML = originalHTML;
+        btn.classList.remove('opacity-75');
+    }
+};
+</script>
+{% endblock %}

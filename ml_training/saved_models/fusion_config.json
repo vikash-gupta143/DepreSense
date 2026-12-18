@@ -1,0 +1,17 @@
+{
+  "weights": {
+    "text": 0.4,
+    "voice": 0.3,
+    "face": 0.3
+  },
+  "thresholds": {
+    "low": 0.4,
+    "moderate": 0.7
+  },
+  "modalities": [
+    "text",
+    "voice",
+    "face"
+  ],
+  "fusion_type": "weighted_late_fusion"
+}

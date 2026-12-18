@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}DepreSense{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* ============ FADE IN ANIMATION ============ */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        .fade-in-up-delay-1 { animation-delay: 0.2s; opacity: 0; }
+        .fade-in-up-delay-2 { animation-delay: 0.4s; opacity: 0; }
+        .fade-in-up-delay-3 { animation-delay: 0.6s; opacity: 0; }
+
+        /* ============ FLOATING ANIMATION ============ */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+        .float-anim {
+            animation: float 3s ease-in-out infinite;
+        }
+        .float-anim-delay {
+            animation: float 3s ease-in-out infinite;
+            animation-delay: 1.5s;
+        }
+
+        /* ============ PULSE GLOW ============ */
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4); }
+            50% { box-shadow: 0 0 0 15px rgba(99, 102, 241, 0); }
+        }
+        .pulse-glow {
+            animation: pulseGlow 2s infinite;
+        }
+
+        /* ============ GRADIENT BACKGROUND ============ */
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ============ CARD HOVER ============ */
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ============ BUTTON HOVER ============ */
+        .btn-hover {
+            transition: all 0.3s ease;
+        }
+        .btn-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        /* ============ SPINNER ============ */
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .spinner {
+            border: 3px solid #e5e7eb;
+            border-top-color: #6366f1;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 0.8s linear infinite;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="/" class="text-2xl font-bold text-indigo-600 flex items-center gap-2">
+                <span class="text-3xl">🧠</span>
+                <span>DepreSense</span>
+            </a>
+            <div class="space-x-4 flex items-center">
+                {% if current_user.is_authenticated %}
+                    <a href="/assessment" class="text-gray-700 hover:text-indigo-600 transition-colors">Assessment</a>
+                    <a href="/dashboard" class="text-gray-700 hover:text-indigo-600 transition-colors">Dashboard</a>
+                    <a href="/logout" class="text-red-600 hover:text-red-700 transition-colors">Logout</a>
+                {% else %}
+                    <a href="/login" class="text-gray-700 hover:text-indigo-600 transition-colors">Login</a>
+                    <a href="/signup" class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700 btn-hover">Signup</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

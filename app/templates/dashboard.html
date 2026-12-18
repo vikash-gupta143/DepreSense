@@ -1,0 +1,258 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-7xl mx-auto">
+
+    <!-- ============ HEADER ============ -->
+    <div class="text-center mb-8 fade-in-up">
+        <h2 class="text-4xl font-bold mb-2 gradient-text">Your Dashboard</h2>
+        <p class="text-gray-600">Track your mental health screening history</p>
+    </div>
+
+    <!-- ============ SUMMARY CARDS ============ -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+
+        <!-- Total Assessments -->
+        <div class="bg-gradient-to-br from-indigo-500 to-purple-600 text-white p-6 rounded-xl shadow-lg card-hover fade-in-up fade-in-up-delay-1">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm opacity-80">Total Assessments</p>
+                    <p id="totalCount" class="text-4xl font-bold mt-1">-</p>
+                </div>
+                <div class="text-5xl opacity-30">📊</div>
+            </div>
+        </div>
+
+        <!-- Latest Risk Level -->
+        <div class="bg-white p-6 rounded-xl shadow-md card-hover fade-in-up fade-in-up-delay-2">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-gray-500">Latest Risk Level</p>
+                    <p id="latestRisk" class="text-4xl font-bold mt-1">-</p>
+                </div>
+                <div class="text-5xl opacity-20">🎯</div>
+            </div>
+        </div>
+
+        <!-- Average Score -->
+        <div class="bg-white p-6 rounded-xl shadow-md card-hover fade-in-up fade-in-up-delay-3">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-gray-500">Average Score</p>
+                    <p id="avgScore" class="text-4xl font-bold mt-1 text-indigo-600">-</p>
+                </div>
+                <div class="text-5xl opacity-20">📈</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ CHART SECTION ============ -->
+    <div class="bg-white p-6 rounded-xl shadow-md mb-8 card-hover fade-in-up fade-in-up-delay-1">
+        <div class="flex items-center justify-between mb-4">
+            <h3 class="text-xl font-bold text-gray-800 flex items-center gap-2">
+                <span>📈</span> Assessment Trend
+            </h3>
+            <span class="text-xs text-gray-500 bg-gray-100 px-3 py-1 rounded-full">Last 20 assessments</span>
+        </div>
+        <div class="relative" style="height: 300px;">
+            <canvas id="trendChart"></canvas>
+        </div>
+    </div>
+
+    <!-- ============ HISTORY TABLE ============ -->
+    <div class="bg-white p-6 rounded-xl shadow-md mb-8 fade-in-up fade-in-up-delay-2">
+        <div class="flex items-center justify-between mb-4">
+            <h3 class="text-xl font-bold text-gray-800 flex items-center gap-2">
+                <span>📋</span> Recent Assessments
+            </h3>
+            <a href="/assessment" class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-indigo-700 btn-hover">
+                + New Assessment
+            </a>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+                <thead>
+                    <tr class="border-b bg-gray-50">
+                        <th class="text-left p-3 font-semibold text-gray-700">Date</th>
+                        <th class="text-left p-3 font-semibold text-gray-700">📝 Text</th>
+                        <th class="text-left p-3 font-semibold text-gray-700">🎤 Voice</th>
+                        <th class="text-left p-3 font-semibold text-gray-700">📷 Face</th>
+                        <th class="text-left p-3 font-semibold text-gray-700">🔗 Final</th>
+                        <th class="text-left p-3 font-semibold text-gray-700">Risk</th>
+                    </tr>
+                </thead>
+                <tbody id="historyBody">
+                    <tr>
+                        <td colspan="6" class="text-center p-8 text-gray-500">
+                            <div class="spinner mx-auto mb-3"></div>
+                            Loading assessments...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ============ EMPTY STATE ============ -->
+    <div id="emptyState" class="hidden bg-white p-12 rounded-xl shadow-md text-center fade-in-up">
+        <div class="text-6xl mb-4">📭</div>
+        <h3 class="text-xl font-bold text-gray-800 mb-2">No Assessments Yet</h3>
+        <p class="text-gray-600 mb-6">Start your first assessment to see results here.</p>
+        <a href="/assessment" class="inline-block bg-indigo-600 text-white px-8 py-3 rounded-lg hover:bg-indigo-700 btn-hover">
+            Start Assessment →
+        </a>
+    </div>
+
+    <!-- ============ RISK LEGEND ============ -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8 fade-in-up fade-in-up-delay-3">
+        <div class="bg-green-50 border-l-4 border-green-400 p-4 rounded-lg">
+            <p class="text-sm text-green-800">
+                🟢 <strong>Low Risk:</strong> Score &lt; 0.4 — Minimal signs detected
+            </p>
+        </div>
+        <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded-lg">
+            <p class="text-sm text-yellow-800">
+                🟡 <strong>Moderate Risk:</strong> Score 0.4–0.7 — Some signs detected
+            </p>
+        </div>
+        <div class="bg-red-50 border-l-4 border-red-400 p-4 rounded-lg">
+            <p class="text-sm text-red-800">
+                🔴 <strong>High Risk:</strong> Score &gt; 0.7 — Strong signs detected
+            </p>
+        </div>
+    </div>
+
+    <!-- ============ DISCLAIMER ============ -->
+    <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded-lg">
+        <p class="text-sm text-yellow-800">
+            ⚠️ <strong>Disclaimer:</strong> This is a screening tool, not a clinical diagnosis.
+            Consult a mental health professional for medical advice.
+        </p>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+async function loadDashboard() {
+    const res = await fetch('/api/history');
+    const data = await res.json();
+
+    document.getElementById('totalCount').innerText = data.length;
+
+    // Empty state
+    if (data.length === 0) {
+        document.getElementById('emptyState').classList.remove('hidden');
+        document.getElementById('historyBody').innerHTML = '';
+        return;
+    }
+
+    // Latest risk
+    const latest = data[0];
+    const riskEl = document.getElementById('latestRisk');
+    riskEl.innerText = latest.risk_level;
+    riskEl.className = 'text-4xl font-bold mt-1 ' +
+        (latest.risk_level === 'High' ? 'text-red-600' :
+         latest.risk_level === 'Moderate' ? 'text-yellow-600' : 'text-green-600');
+
+    // Average score
+    const avg = data.reduce((s, a) => s + a.final_score, 0) / data.length;
+    document.getElementById('avgScore').innerText = avg.toFixed(3);
+
+    // History rows
+    document.getElementById('historyBody').innerHTML = data.map((a, i) => `
+        <tr class="border-b hover:bg-gray-50 transition-colors fade-in-up" style="animation-delay: ${i * 0.05}s; opacity: 0;">
+            <td class="p-3 text-gray-700">${new Date(a.date).toLocaleString()}</td>
+            <td class="p-3">
+                <span class="bg-indigo-100 text-indigo-700 px-2 py-1 rounded text-xs font-medium">
+                    ${a.text_score.toFixed(2)}
+                </span>
+            </td>
+            <td class="p-3">
+                <span class="bg-purple-100 text-purple-700 px-2 py-1 rounded text-xs font-medium">
+                    ${a.voice_score.toFixed(2)}
+                </span>
+            </td>
+            <td class="p-3">
+                <span class="bg-pink-100 text-pink-700 px-2 py-1 rounded text-xs font-medium">
+                    ${a.face_score.toFixed(2)}
+                </span>
+            </td>
+            <td class="p-3 font-bold text-gray-800">${a.final_score.toFixed(3)}</td>
+            <td class="p-3">
+                <span class="font-bold px-3 py-1 rounded-full text-xs ${
+                    a.risk_level === 'High' ? 'bg-red-100 text-red-700' :
+                    a.risk_level === 'Moderate' ? 'bg-yellow-100 text-yellow-700' :
+                    'bg-green-100 text-green-700'
+                }">
+                    ${a.risk_level}
+                </span>
+            </td>
+        </tr>
+    `).join('');
+
+    // Trend chart
+    const labels = data.slice().reverse().map(a => new Date(a.date).toLocaleDateString());
+    const scores = data.slice().reverse().map(a => a.final_score);
+
+    // Gradient fill
+    const ctx = document.getElementById('trendChart').getContext('2d');
+    const gradient = ctx.createLinearGradient(0, 0, 0, 300);
+    gradient.addColorStop(0, 'rgba(99, 102, 241, 0.4)');
+    gradient.addColorStop(1, 'rgba(99, 102, 241, 0.0)');
+
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels,
+            datasets: [{
+                label: 'Depression Score',
+                data: scores,
+                borderColor: '#6366f1',
+                backgroundColor: gradient,
+                borderWidth: 3,
+                fill: true,
+                tension: 0.4,
+                pointBackgroundColor: '#6366f1',
+                pointBorderColor: '#fff',
+                pointBorderWidth: 2,
+                pointRadius: 5,
+                pointHoverRadius: 8
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: {
+                duration: 1500,
+                easing: 'easeInOutQuart'
+            },
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                    padding: 12,
+                    cornerRadius: 8,
+                    titleFont: { size: 14 },
+                    bodyFont: { size: 13 }
+                }
+            },
+            scales: {
+                y: {
+                    min: 0,
+                    max: 1,
+                    grid: { color: 'rgba(0, 0, 0, 0.05)' },
+                    ticks: {
+                        stepSize: 0.2,
+                        callback: (v) => v.toFixed(1)
+                    }
+                },
+                x: {
+                    grid: { display: false },
+                    ticks: { maxRotation: 45, minRotation: 45 }
+                }
+            }
+        }
+    });
+}
+loadDashboard();
+</script>
+{% endblock %}
