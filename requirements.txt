@@ -12,7 +12,7 @@ dnspython==2.4.2
 bcrypt==4.1.2
 
 # Data processing
-numpy>=2.1.0,<2.4.0
+numpy==1.26.4
 pandas>=2.3.0
 scikit-learn>=1.8.0
 
@@ -26,7 +26,7 @@ soundfile==0.12.1
 
 # Face model
 opencv-python==4.9.0.80
-mediapipe>=0.10.14
+mediapipe==0.10.21
 
 # Visualization
 matplotlib>=3.9.0
